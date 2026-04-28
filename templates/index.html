@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | SecureML IDS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        .tech-font { font-family: 'Orbitron', sans-serif; }
+        body { font-family: 'Inter', sans-serif; }
+        .glow-text { text-shadow: 0 0 20px rgba(0, 242, 255, 0.5); }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="bg-[#0a0a0a] text-white selection:bg-cyan-500 selection:text-black">
+
+  <nav class="flex items-center justify-between px-6 md:px-12 py-6 bg-[#0a0a0a] border-b border-white/5 sticky top-0 z-50">
+    
+    <div class="flex items-center gap-3">
+        <svg class="w-10 h-10 text-cyan-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+        </svg>
+        <div class="flex flex-col text-white">
+            <span class="text-sm font-bold leading-none tracking-tight">SecureML</span>
+            <span class="text-sm font-bold leading-none tracking-tight">IDS</span>
+        </div>
+    </div>
+
+     <div class="hidden md:flex items-center space-x-16">
+    <a href="/" class="text-white text-xs font-bold tracking-[0.2em] uppercase {{ 'border-b-2 border-white pb-1' if request.path == '/' else 'hover:text-cyan-400' }}">HOME</a>  
+    <a href="/dashboard" class="text-white text-xs font-bold tracking-[0.2em] uppercase {{ 'border-b-2 border-white pb-1' if request.path == '/dashboard' else 'hover:text-cyan-400' }}">DASHBOARD</a>
+    <a href="/sample" class="text-white text-xs font-bold tracking-[0.2em] uppercase {{ 'border-b-2 border-white pb-1' if request.path == '/sample' else 'hover:text-cyan-400' }}">Download CSV Files</a>
+</div>
+
+    <a href="/dashboard" class="bg-[#00f2ff] text-black px-8 py-3 rounded-xl text-xs font-black uppercase tracking-widest hover:bg-white transition-all duration-300">
+        GO TO PROJECT
+    </a>
+</nav>
+
+   <section class="flex flex-col items-center justify-center text-center px-6 py-20 lg:py-32">
+    <h1 class="tech-font text-3xl md:text-6xl font-black uppercase tracking-tighter leading-[1.1] glow-text">
+        Intrusion Detection <br> System <br>
+        <span>Driven by Advanced</span> <br> 
+        Machine Learning 
+    </h1>
+    
+    <p class="mt-8 text-slate-400 text-base md:text-lg max-w-2xl leading-relaxed font-light">
+        Empowering network security with real-time AI analytics. Identify sophisticated 
+        threats, block vulnerabilities, and visualize attack patterns with our 
+        professional IDS dashboard.
+    </p>
+
+   <div class="mt-10">
+        <a href="/dashboard" class="inline-block bg-[#00f2ff] text-black px-10 py-4 rounded-xl text-sm font-bold hover:bg-white transition-all shadow-[0_0_20px_rgba(0,242,255,0.2)]">
+            Go to Project
+        </a>
+    </div>
+    
+</section>
+
+<section class="px-6 md:px-20 bg-[#0a0a0a] flex justify-center">
+    <div class="max-w-7xl w-full -mt-6 mb-32">
+        <div class="rounded-[40px] overflow-hidden border border-cyan-500/10 shadow-[0_0_60px_rgba(0,242,255,0.15)] transition-shadow duration-500 hover:shadow-[0_0_80px_rgba(0,242,255,0.25)]">
+            <img src="/pictures/3rd.avif" 
+                 alt="Professional IDS Dashboard Visualization" 
+                 class="w-full h-auto object-cover max-h-[350px] opacity-90">
+        </div>
+    </div>
+</section>
+
+<section class="bg-[#0a0a0a] text-white px-6 md:px-16 py-24">
+    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-16">
+        
+        <div class="lg:w-1/2">
+            <h2 class="tech-font text-3xl md:text-5xl font-black uppercase tracking-tight leading-tight mb-8">
+                Engineered to <br> Counter the Evolution <br> of Cyber Threats
+            </h2>
+            
+            <div class="space-y-6 text-slate-400 text-sm md:text-base leading-relaxed max-w-xl">
+                <p>
+                    Modern network security faces an era of unprecedented complexity. 
+                    Traditional, signature-based Intrusion Detection Systems often struggle 
+                    to identify zero-day vulnerabilities and polymorphic attacks that bypass 
+                    conventional static defenses.
+                </p>
+                <p>
+                    We bridge this critical gap by implementing advanced machine learning 
+                    algorithms. By training our models on robust industry datasets like 
+                    **KDD and UNSW-NB15**, we enable predictive threat intelligence.
+                </p>
+            </div>
+        </div>
+
+        <div class="lg:w-1/2 relative group">
+            <div class="absolute -inset-1 bg-cyan-500/20 rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-1000"></div>
+            
+            <div class="relative bg-black rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
+                <img src="/pictures/1st.avif" 
+                     alt="Cyber Security Architecture Visualization" 
+                     class="w-full h-auto object-cover">
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="bg-[#0a0a0a] text-white px-6 md:px-16 py-24 overflow-hidden">
+    <div class="max-w-7xl mx-auto">
+        
+        <div class="mb-20">
+            <h2 class="tech-font text-2xl md:text-4xl lg:text-5xl font-black uppercase tracking-tighter whitespace-nowrap mb-6">
+                Industrial-Grade Threat Intelligence
+            </h2>
+            <p class="text-slate-400 text-sm md:text-base max-w-3xl leading-relaxed font-light">
+                SecureML IDS combines advanced neural architecture with high-speed analytics to 
+                automate the detection of sophisticated cyber attacks across your infrastructure.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+            
+            <div class="group flex flex-col h-full p-10 rounded-[2.5rem] bg-[#050505] border border-white/5 hover:border-cyan-500/20 transition-all duration-500">
+                <div class="relative mb-8 w-12 h-12 flex items-center justify-center">
+                    <div class="absolute inset-0 bg-cyan-500/20 blur-xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <img src="/pictures/cloud.avif" alt="Cloud" class="relative z-10 w-10 h-10 object-contain brightness-125 group-hover:scale-110 transition-transform duration-500">
+                </div>
+                <h3 class="tech-font text-2xl font-black uppercase mb-4 tracking-tight">Benchmark Ingestion</h3>
+                <p class="text-slate-500 text-[0.95rem] leading-relaxed font-light">
+                    Seamlessly ingest and preprocess standard network datasets including KDD Cup '99 and UNSW-NB15 for immediate model training and testing.
+                </p>
+            </div>
+
+            <div class="group flex flex-col h-full p-10 rounded-[2.5rem] bg-[#050505] border border-white/5 hover:border-cyan-500/20 transition-all duration-500">
+                <div class="relative mb-8 w-12 h-12 flex items-center justify-center">
+                    <div class="absolute inset-0 bg-cyan-500/20 blur-xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <img src="/pictures/network.avif" alt="Network" class="relative z-10 w-10 h-10 object-contain brightness-125 group-hover:scale-110 transition-transform duration-500">
+                </div>
+                <h3 class="tech-font text-2xl font-black uppercase mb-4 tracking-tight">Algorithmic Selection</h3>
+                <p class="text-slate-500 text-[0.95rem] leading-relaxed font-light">
+                    Deploy an array of sophisticated models including Random Forest, SVM, and KNN to identify anomalies with unparalleled precision.
+                </p>
+            </div>
+
+            <div class="group flex flex-col h-full p-10 rounded-[2.5rem] bg-[#050505] border border-white/5 hover:border-cyan-500/20 transition-all duration-500">
+                <div class="relative mb-8 w-12 h-12 flex items-center justify-center">
+                    <div class="absolute inset-0 bg-cyan-500/20 blur-xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <img src="/pictures/wave.avif" alt="Wave" class="relative z-10 w-10 h-10 object-contain brightness-125 group-hover:scale-110 transition-transform duration-500">
+                </div>
+                <h3 class="tech-font text-2xl font-black uppercase mb-4 tracking-tight">Traffic Analytics</h3>
+                <p class="text-slate-500 text-[0.95rem] leading-relaxed font-light">
+                    Monitor life-cycle network traffic through automated classification engines that provide instant insights into security posture.
+                </p>
+            </div>
+
+            <div class="group flex flex-col h-full p-10 rounded-[2.5rem] bg-[#050505] border border-white/5 hover:border-cyan-500/20 transition-all duration-500">
+                <div class="relative mb-8 w-12 h-12 flex items-center justify-center">
+                    <div class="absolute inset-0 bg-cyan-500/20 blur-xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <img src="/pictures/graph.avif" alt="Graph" class="relative z-10 w-10 h-10 object-contain brightness-125 group-hover:scale-110 transition-transform duration-500">
+                </div>
+                <h3 class="tech-font text-2xl font-black uppercase mb-4 tracking-tight">Result Visualization</h3>
+                <p class="text-slate-500 text-[0.95rem] leading-relaxed font-light">
+                    Generate interactive confusion matrices and precision-recall curves to validate engine efficiency and refine detection accuracy.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+
+<section class="relative bg-[#0a0a0a] text-white py-32 px-6 overflow-hidden min-h-[800px] flex flex-col items-center justify-center gap-4">
+    
+    <style>
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee-turbo {
+            display: flex;
+            white-space: nowrap;
+            animation: marquee 12s linear infinite;
+        }
+    </style>
+
+    <div class="absolute inset-0 z-0">
+        <img src="/pictures/bgpic.avif" 
+             alt="Network Background" 
+             class="w-full h-full object-cover opacity-100 brightness-[0.9]">
+        <div class="absolute inset-0 bg-gradient-to-b from-[#0a0a0a] via-transparent to-[#0a0a0a]"></div>
+    </div>
+
+    <div class="relative w-full opacity-[0.30] select-none pointer-events-none z-10 overflow-hidden mb-[-20px]">
+        <div class="animate-marquee-turbo">
+            <h2 class="tech-font text-[5vw] font-black uppercase tracking-[0.2em] pr-20 text-white">
+                Defense Advancing Cyber Defense Advancing Cyber Defense Advancing Cyber
+            </h2>
+            <h2 class="tech-font text-[5vw] font-black uppercase tracking-[0.2em] pr-20 text-white">
+                Defense Advancing Cyber Defense Advancing Cyber Defense Advancing Cyber
+            </h2>
+        </div>
+    </div>
+
+    <div class="relative z-20 max-w-4xl w-full bg-[#0d0d0f]/95 backdrop-blur-3xl p-10 md:p-16 rounded-[2.5rem] border border-white/5 shadow-2xl text-center">
+        <h2 class="tech-font text-2xl md:text-4xl lg:text-5xl font-black uppercase tracking-tight leading-[1.1] mb-6">
+            Engineered For Global <br> Resilience
+        </h2>
+        
+        <p class="text-slate-400 text-sm md:text-base max-w-2xl mx-auto leading-relaxed font-light">
+            SecureML IDS was born from the critical necessity to outpace sophisticated network 
+            threats. By merging innovative machine learning architectures with classical defense 
+            systems, we deliver a platform that transforms reactive security into preemptive 
+            intelligence.
+        </p>
+    </div>
+</section>
+
+<section class="bg-[#0a0a0a] text-white py-24 px-6 flex flex-col items-center">
+    
+    <div class="max-w-7xl w-full flex flex-col items-center">
+        
+        <div class="max-w-4xl w-full text-center mb-16">
+            <h2 class="tech-font text-3xl md:text-5xl font-black uppercase tracking-tight leading-[1.1] mb-6">
+                Engineered For Cyber <br> Defense
+            </h2>
+            
+            <p class="text-slate-400 text-sm md:text-base max-w-2xl mx-auto leading-relaxed font-light opacity-80">
+                Our Intelligent Detection System integrates advanced machine learning models with 
+                high-fidelity network auditing to neutralize threats in real-time.
+            </p>
+        </div>
+
+        <div class="relative w-full rounded-[1.5rem] overflow-hidden border border-white/5 shadow-2xl">
+            <img src="/pictures/2nd.avif" 
+                 alt="Wide Hardware Interface" 
+                 class="w-full h-auto object-cover">
+            
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a]/40 to-transparent pointer-events-none"></div>
+        </div>
+        
+    </div>
+</section>
+
+<section class="bg-[#0a0a0a] pb-32 px-6 flex flex-col items-center">
+    <div class="max-w-7xl w-full">
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            
+            <div class="bg-[#111114] border border-white/[0.03] py-6 px-8 md:py-8 md:px-12 rounded-[2rem] shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)] hover:border-cyan-500/30 transition-all duration-300">
+                <span class="tech-font text-cyan-400 text-base md:text-lg font-bold tracking-widest block mb-3">01</span>
+                <h3 class="tech-font text-xl md:text-2xl font-black uppercase text-white mb-3">Dataset Ingestion</h3>
+                <p class="text-slate-400 text-xs md:text-sm leading-relaxed font-light">
+                    Deploy specialized ingestion pipelines for KDD Cup '99 and UNSW-NB15 dataset 
+                    formats with automated preprocessing.
+                </p>
+            </div>
+
+            <div class="bg-[#111114] border border-white/[0.03] py-6 px-8 md:py-8 md:px-12 rounded-[2rem] shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)] hover:border-cyan-500/30 transition-all duration-300">
+                <span class="tech-font text-cyan-400 text-base md:text-lg font-bold tracking-widest block mb-3">02</span>
+                <h3 class="tech-font text-xl md:text-2xl font-black uppercase text-white mb-3">Training Pipeline</h3>
+                <p class="text-slate-400 text-xs md:text-sm leading-relaxed font-light">
+                    Parallel execution of high-performance algorithms including Random Forest, 
+                    SVM, and KNN for comprehensive classification.
+                </p>
+            </div>
+
+            <div class="bg-[#111114] border border-white/[0.03] py-6 px-8 md:py-8 md:px-12 rounded-[2rem] shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)] hover:border-cyan-500/30 transition-all duration-300">
+                <span class="tech-font text-cyan-400 text-base md:text-lg font-bold tracking-widest block mb-3">03</span>
+                <h3 class="tech-font text-xl md:text-2xl font-black uppercase text-white mb-3">Heuristic Analytics</h3>
+                <p class="text-slate-400 text-xs md:text-sm leading-relaxed font-light">
+                    Validate results with detailed Precision, Recall, and Accuracy metrics 
+                    using our adaptive cross-validation engine.
+                </p>
+            </div>
+
+            <div class="bg-[#111114] border border-white/[0.03] py-6 px-8 md:py-8 md:px-12 rounded-[2rem] shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)] hover:border-cyan-500/30 transition-all duration-300">
+                <span class="tech-font text-cyan-400 text-base md:text-lg font-bold tracking-widest block mb-3">04</span>
+                <h3 class="tech-font text-xl md:text-2xl font-black uppercase text-white mb-3">Visual Intelligence</h3>
+                <p class="text-slate-400 text-xs md:text-sm leading-relaxed font-light">
+                    Transform raw detection data into actionable insights through dynamic 
+                    confusion matrices and interactive behavioral charts.
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+   <div class="bg-[#0a0a0a] pb-24 pt-8 flex justify-center">
+    <a href="/dashboard" class="bg-[#00f2ff] text-black font-bold py-4 px-10 rounded-xl hover:bg-[#00d8e6] transition-colors duration-300 shadow-[0_0_20px_rgba(0,242,255,0.3)] tech-font uppercase tracking-wider text-sm">
+        Secure Your Network
+    </a>
+</div>
+</section>
+
+
+   <footer class="bg-[#1a1b26] py-12 px-6 border-t border-white/5">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+        
+        <div class="flex items-center gap-3">
+            <div class="w-8 h-8 text-cyan-400">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                </svg>
+            </div>
+            <div class="leading-tight">
+                <span class="block text-white font-black text-sm tech-font uppercase tracking-wider">SecureML</span>
+                <span class="block text-white font-black text-xs tech-font uppercase tracking-wider opacity-80">IDS</span>
+            </div>
+        </div>
+
+        <p class="text-slate-400 text-xs md:text-sm font-light">
+            © 2026 SecureML IDS. All rights reserved.
+        </p>
+
+        <div class="flex items-center gap-3">
+            <a href="#" class="w-8 h-8 rounded-full bg-[#1877f2] flex items-center justify-center text-white hover:scale-110 transition-transform">
+                <i class="fab fa-facebook-f text-[10px]"></i>
+            </a>
+            <a href="#" class="w-8 h-8 rounded-full bg-[#e4405f] flex items-center justify-center text-white hover:scale-110 transition-transform">
+                <i class="fab fa-instagram text-[10px]"></i>
+            </a>
+            <a href="#" class="w-8 h-8 rounded-full bg-[#ff0000] flex items-center justify-center text-white hover:scale-110 transition-transform">
+                <i class="fab fa-youtube text-[10px]"></i>
+            </a>
+            <a href="#" class="w-8 h-8 rounded-full bg-black flex items-center justify-center text-white hover:scale-110 transition-transform">
+                <i class="fab fa-x-twitter text-[10px]"></i>
+            </a>
+            <a href="#" class="w-8 h-8 rounded-full bg-[#0077b5] flex items-center justify-center text-white hover:scale-110 transition-transform">
+                <i class="fab fa-linkedin-in text-[10px]"></i>
+            </a>
+            <a href="#" class="w-8 h-8 rounded-full bg-black flex items-center justify-center text-white hover:scale-110 transition-transform">
+                <i class="fab fa-tiktok text-[10px]"></i>
+            </a>
+        </div>
+
+    </div>
+</footer>
+</body>
+</html>

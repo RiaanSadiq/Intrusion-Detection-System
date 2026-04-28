@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Analytics | {{ model.upper() }}{% endblock %}
+
+{% block content %}
+<section class="min-h-screen pt-20 pb-20 px-6 bg-[#0a0a0a] flex flex-col items-center">
+    <div class="max-w-5xl w-full">
+        
+        <div class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+                <a href="/dashboard" class="group inline-flex items-center text-cyan-400 text-[10px] font-black tracking-widest uppercase transition-all mb-4">
+                    <span class="mr-2 group-hover:-translate-x-1 transition-transform">←</span> Dashboard
+                </a>
+                <span class="tech-font text-slate-500 text-[9px] uppercase tracking-[0.3em] block mb-1">Neural Analysis Result</span>
+                <h1 class="tech-font text-2xl md:text-3xl font-black uppercase text-white tracking-tight">
+                    Intelligence Report: <span class="text-cyan-500">{{ model }}</span>
+                </h1>
+            </div>
+            
+            <div class="bg-white/5 border border-white/10 px-4 py-2 rounded-xl h-fit">
+                <span class="text-slate-500 text-[8px] uppercase tracking-widest block font-bold mb-1">Source Dataset</span>
+                <span class="tech-font text-white text-xs font-black">{{ dataset.upper() }}</span>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
+            
+            <div class="bg-[#0d0d0f] border border-white/5 p-6 rounded-[2rem] flex flex-col items-center shadow-xl relative overflow-hidden">
+                <h3 class="tech-font text-white text-[11px] font-black mb-6 uppercase tracking-[0.2em] opacity-80 z-10">Detection Success Rate</h3>
+                <div class="z-10 flex justify-center items-center w-full">
+                    <img src="data:image/png;base64,{{ pie_chart }}" class="max-h-[280px] w-auto transition-transform duration-500 hover:scale-105">
+                </div>
+                <div class="absolute -top-10 -right-10 w-32 h-32 bg-cyan-500/5 blur-3xl"></div>
+            </div>
+
+            <div class="bg-[#0d0d0f] border border-white/5 p-6 rounded-[2rem] flex flex-col items-center shadow-xl relative overflow-hidden">
+                <h3 class="tech-font text-white text-[11px] font-black mb-6 uppercase tracking-[0.2em] opacity-80 z-10">Confusion Matrix</h3>
+                <div class="bg-white/5 p-3 rounded-2xl border border-white/10 z-10 shadow-inner">
+                    <img src="data:image/png;base64,{{ cm_chart }}" class="max-h-[280px] w-auto rounded-lg">
+                </div>
+                <div class="absolute -top-10 -left-10 w-32 h-32 bg-purple-500/5 blur-3xl"></div>
+            </div>
+
+        </div>
+
+        <div class="bg-gradient-to-r from-cyan-500/5 to-transparent border border-white/5 p-6 rounded-2xl">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="max-w-2xl text-center md:text-left">
+                    <h4 class="tech-font text-cyan-400 text-[10px] font-black uppercase mb-2 tracking-widest">System Recommendation</h4>
+                    <p class="text-slate-400 text-xs leading-relaxed font-light">
+                        Based on the performance of <span class="text-white font-bold">{{ model }}</span>, the system has identified threat patterns in the <span class="text-white font-bold">{{ dataset.upper() }}</span> dataset with high confidence. 
+                    </p>
+                </div>
+                <button onclick="window.print()" class="whitespace-nowrap bg-white/10 text-white text-[9px] tech-font font-black px-6 py-3 rounded-lg hover:bg-cyan-500 hover:text-black transition-all uppercase tracking-widest">
+                    Export PDF
+                </button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<style>
+    /* Ensure charts don't overflow on small screens */
+    @media (max-width: 640px) {
+        img {
+            max-height: 220px !important;
+        }
+    }
+    
+    .tech-font {
+        font-family: 'Space Grotesk', sans-serif;
+    }
+</style>
+{% endblock %}

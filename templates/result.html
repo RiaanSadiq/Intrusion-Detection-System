@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Results</title>
+</head>
+<body>
+
+<h2>Prediction Results</h2>
+
+<h3>Summary:</h3>
+<ul>
+    {% for key, value in counts.items() %}
+        <li>{{ key }} : {{ value }}</li>
+    {% endfor %}
+</ul>
+
+<h3>Sample Data:</h3>
+<div>
+    {{ table | safe }}
+</div>
+
+<br>
+<a href="/">Upload Another File</a>
+
+</body>
+</html>

@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block title %}Neural Comparison | SecureML IDS{% endblock %}
+
+{% block content %}
+<section class="min-h-screen pt-24 pb-32 px-6 bg-[#0a0a0a] flex flex-col items-center">
+    <div class="max-w-6xl w-full">
+        
+        <div class="mb-16">
+            <a href="/dashboard" class="tech-font text-cyan-400 text-[10px] font-black tracking-widest uppercase mb-4 inline-block hover:text-white transition-colors">← Back to Dashboard</a>
+            <h1 class="tech-font text-4xl font-black uppercase text-white tracking-tighter">
+                Cross-Model <span class="text-yellow-500">Comparison</span>
+            </h1>
+        </div>
+
+        {% if kdd_results %}
+        <div class="mb-20">
+            <h2 class="tech-font text-white text-xl font-bold uppercase mb-8 tracking-[0.3em] border-l-4 border-cyan-500 pl-6">KDD Cup '99 Benchmark</h2>
+            <div class="overflow-hidden bg-[#0d0d0f] rounded-[2rem] border border-white/5 shadow-2xl">
+                <table class="w-full text-left tech-font border-collapse">
+                    <thead>
+                        <tr class="bg-white/5 text-slate-500 text-[10px] uppercase tracking-widest">
+                            <th class="px-8 py-5 border-b border-white/5">Model Algorithm</th>
+                            <th class="px-8 py-5 border-b border-white/5 text-cyan-400">Accuracy</th>
+                            <th class="px-8 py-5 border-b border-white/5">Precision</th>
+                            <th class="px-8 py-5 border-b border-white/5">Recall</th>
+                            <th class="px-8 py-5 border-b border-white/5">F1-Score</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-white">
+                        {% for model, res in kdd_results.items() %}
+                        <tr class="border-b border-white/5 hover:bg-white/[0.02] transition-colors">
+                            <td class="px-8 py-6 font-black text-cyan-500 uppercase">{{ model }}</td>
+                            <td class="px-8 py-6 font-mono font-bold">{{ res['Accuracy'] }}</td>
+                            <td class="px-8 py-6 font-mono text-slate-400">{{ res['Precision'] }}</td>
+                            <td class="px-8 py-6 font-mono text-slate-400">{{ res['Recall'] }}</td>
+                            <td class="px-8 py-6 font-mono text-slate-400">{{ res['F1 Score'] }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if unsw_results %}
+        <div class="mb-20">
+            <h2 class="tech-font text-white text-xl font-bold uppercase mb-8 tracking-[0.3em] border-l-4 border-purple-500 pl-6">UNSW-NB15 Benchmark</h2>
+            <div class="overflow-hidden bg-[#0d0d0f] rounded-[2rem] border border-white/5 shadow-2xl">
+                <table class="w-full text-left tech-font border-collapse">
+                    <thead>
+                        <tr class="bg-white/5 text-slate-500 text-[10px] uppercase tracking-widest">
+                            <th class="px-8 py-5 border-b border-white/5">Model Algorithm</th>
+                            <th class="px-8 py-5 border-b border-white/5 text-purple-400">Accuracy</th>
+                            <th class="px-8 py-5 border-b border-white/5">Precision</th>
+                            <th class="px-8 py-5 border-b border-white/5">Recall</th>
+                            <th class="px-8 py-5 border-b border-white/5">F1-Score</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-white">
+                        {% for model, res in unsw_results.items() %}
+                        <tr class="border-b border-white/5 hover:bg-white/[0.02] transition-colors">
+                            <td class="px-8 py-6 font-black text-purple-500 uppercase">{{ model }}</td>
+                            <td class="px-8 py-6 font-mono font-bold">{{ res['Accuracy'] }}</td>
+                            <td class="px-8 py-6 font-mono text-slate-400">{{ res['Precision'] }}</td>
+                            <td class="px-8 py-6 font-mono text-slate-400">{{ res['Recall'] }}</td>
+                            <td class="px-8 py-6 font-mono text-slate-400">{{ res['F1 Score'] }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if kdd_winner or unsw_winner %}
+        <div class="max-w-6xl w-full mt-12 mb-20">
+            <div class="bg-gradient-to-br from-[#111114] to-[#0a0a0a] border border-yellow-500/20 p-10 rounded-[3rem] shadow-2xl relative overflow-hidden">
+                
+                <div class="absolute -bottom-20 -right-20 w-64 h-64 bg-yellow-500/5 blur-[100px]"></div>
+
+                <div class="relative z-10">
+                    <div class="flex items-center gap-4 mb-8">
+                        <span class="flex h-3 w-3">
+                            <span class="animate-ping absolute inline-flex h-3 w-3 rounded-full bg-yellow-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-3 w-3 bg-yellow-500"></span>
+                        </span>
+                        <h3 class="tech-font text-yellow-500 text-sm font-black uppercase tracking-[0.4em]">Final Neural Verdict</h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                        {% if kdd_winner %}
+                        <div class="border-l-2 border-white/5 pl-8">
+                            <span class="tech-font text-slate-500 text-[10px] uppercase tracking-widest block mb-2">KDD Infrastructure</span>
+                            <p class="text-white text-sm leading-relaxed font-light">
+                                Based on the metrics, <span class="text-cyan-400 font-black">{{ kdd_winner.name }}</span> is the most effective algorithm for KDD patterns, achieving <span class="text-white font-bold">{{ kdd_winner.accuracy }}</span> accuracy.
+                            </p>
+                        </div>
+                        {% endif %}
+
+                        {% if unsw_winner %}
+                        <div class="border-l-2 border-white/5 pl-8">
+                            <span class="tech-font text-slate-500 text-[10px] uppercase tracking-widest block mb-2">UNSW Modern Patterns</span>
+                            <p class="text-white text-sm leading-relaxed font-light">
+                                The system identifies <span class="text-purple-400 font-black">{{ unsw_winner.name }}</span> as the superior model for modern threats with a success rate of <span class="text-white font-bold">{{ unsw_winner.accuracy }}</span>.
+                            </p>
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mt-12 pt-8 border-t border-white/5">
+                        <p class="text-slate-500 text-[11px] tech-font uppercase tracking-widest leading-relaxed">
+                            <span class="text-white font-bold">Recommendation:</span> Deploy 
+                            <span class="text-yellow-500 font-black">{% if kdd_winner %}{{ kdd_winner.name }}{% else %}N/A{% endif %}</span> 
+                            and 
+                            <span class="text-yellow-500 font-black">{% if unsw_winner %}{{ unsw_winner.name }}{% else %}N/A{% endif %}</span> 
+                            to maximize network security across these environments.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if not kdd_results and not unsw_results %}
+        <div class="text-center py-32 bg-[#0d0d0f] rounded-[3rem] border-2 border-dashed border-white/5">
+            <p class="text-slate-500 tech-font uppercase tracking-[0.5em] text-xs">Waiting for Neural Ingestion Data...</p>
+            <a href="/dashboard" class="mt-8 inline-block text-cyan-400 tech-font font-black border-b border-cyan-400/30">Run Analysis</a>
+        </div>
+        {% endif %}
+
+    </div>
+</section>
+{% endblock %}

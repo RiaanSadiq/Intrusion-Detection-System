@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Neural Samples | SecureML{% endblock %}
+
+{% block content %}
+<section class="min-h-screen pt-24 pb-32 px-6 bg-[#0a0a0a] flex flex-col items-center">
+    <div class="max-w-6xl w-full">
+        
+        <div class="mb-16 text-center md:text-left">
+            <h1 class="tech-font text-4xl font-black uppercase text-white tracking-tighter">
+                Data <span class="text-cyan-400">Samples</span> Repository
+            </h1>
+            <p class="text-slate-500 mt-4 max-w-2xl font-light">Download validated benchmarks to test system integrity and model performance.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+            <div class="bg-[#0d0d0f] p-10 rounded-[3rem] border border-white/5 shadow-2xl relative overflow-hidden">
+                <div class="absolute -top-10 -left-10 w-32 h-32 bg-cyan-500/5 blur-[50px]"></div>
+                <h2 class="tech-font text-cyan-400 text-sm font-bold uppercase mb-8 tracking-[0.4em] border-l-4 border-cyan-500 pl-6">KDD Cup '99 Sets</h2>
+                <div class="space-y-3">
+                    {% for i in range(1, 6) %}
+                    <a href="/download/kdd/KDD_Sample_{{ i }}.csv" class="flex items-center justify-between p-5 bg-white/[0.02] rounded-2xl hover:bg-cyan-500/10 border border-white/5 hover:border-cyan-500/30 transition-all group">
+                        <span class="text-slate-300 font-mono text-xs">KDD_Sample_{{ i }}.csv</span>
+                        <span class="text-cyan-400 tech-font text-[9px] uppercase font-black group-hover:translate-x-1 transition-transform">Get File ↓</span>
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="bg-[#0d0d0f] p-10 rounded-[3rem] border border-white/5 shadow-2xl relative overflow-hidden">
+                <div class="absolute -top-10 -left-10 w-32 h-32 bg-purple-500/5 blur-[50px]"></div>
+                <h2 class="tech-font text-purple-500 text-sm font-bold uppercase mb-8 tracking-[0.4em] border-l-4 border-purple-500 pl-6">UNSW-NB15 Modern</h2>
+                <div class="space-y-3">
+                    {% for i in range(1, 6) %}
+                    <a href="/download/unsw/UNSW_Sample_{{ i }}.csv" class="flex items-center justify-between p-5 bg-white/[0.02] rounded-2xl hover:bg-purple-500/10 border border-white/5 hover:border-purple-500/30 transition-all group">
+                        <span class="text-slate-300 font-mono text-xs">UNSW_Sample_{{ i }}.csv</span>
+                        <span class="text-purple-500 tech-font text-[9px] uppercase font-black group-hover:translate-x-1 transition-transform">Get File ↓</span>
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
